@@ -18,19 +18,24 @@ public class RoundState : IGameState
 
     private MouseState mouse;
 
+    private readonly Func<Vector2, Vector2> _toUiPosition;
+    private MouseState _previousMouse;
+
     private Round CurrentRound => _table.CurrentRound
         ?? throw new InvalidOperationException("No active round.");
 
     /// <summary>
     /// Creates the playing state for an existing game session.
     /// </summary>
-    public RoundState(Run run, TableView tableView)
+    public RoundState(Run run, TableView tableView, Func<Vector2, Vector2> toUiPosition)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(tableView);
+        ArgumentNullException.ThrowIfNull(toUiPosition);
 
         _table = run.Table;
         _tableView = tableView;
+        _toUiPosition = toUiPosition;
     }
 
     /// <summary>
@@ -39,6 +44,7 @@ public class RoundState : IGameState
     public void Enter()
     {
         StartNextRound();
+        _previousMouse = Mouse.GetState();
     }
 
     /// <summary>
@@ -48,8 +54,27 @@ public class RoundState : IGameState
     {
         mouse = Mouse.GetState();
 
-        // TODO: Handle mouse input and button interactions.
+        Vector2 mousePosition = _toUiPosition(
+            new Vector2(mouse.X, mouse.Y));
+
+        bool DrawClicked = _tableView.DrawButton.Update(
+            mousePosition, mouse, _previousMouse);
+
+        bool StayClicked = _tableView.StayButton.Update(
+            mousePosition, mouse, _previousMouse);
+
+        _previousMouse = mouse;
+
+        if (DrawClicked)
+        {
+            
+        }
+        else if (StayClicked)
+        {
+          
+        }
     }
+    
 
     /// <summary>
     /// Restores the deck when leaving the playing state.

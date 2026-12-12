@@ -16,5 +16,7 @@
   "common.no": "No",
   "common.on": "On",
   "common.off": "Off",
-  "exit.title": "Exit game"
+  "exit.title": "Exit game",
+  "Draw.Button": "Draw",
+  "Stay.Button": "Stay"
 }

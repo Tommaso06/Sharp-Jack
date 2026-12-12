@@ -26,19 +26,19 @@ public class MenuView : IViewComponent, IDisposable
         _background.SetData(new[] { Color.White });
 
         PlayButton = new Button(
-            new Rectangle(100, 200, 240, 60),
+            new Rectangle(840, 430, 240, 60),
             texts.Get("menu.play"),
             _background,
             font);
 
         SettingsButton = new Button(
-            new Rectangle(100, 280, 240, 60),
+            new Rectangle(840, 510, 240, 60),
             texts.Get("menu.settings"),
             _background,
             font);
 
         ExitButton = new Button(
-            new Rectangle(100, 360, 240, 60),
+            new Rectangle(840, 590, 240, 60),
             texts.Get("menu.exit"),
             _background,
             font);

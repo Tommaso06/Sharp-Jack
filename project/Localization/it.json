@@ -16,5 +16,7 @@
   "common.no": "No",
   "common.on": "Attivo",
   "common.off": "Disattivo",
-  "exit.title": "Esci dal gioco"
+  "exit.title": "Esci dal gioco",
+  "Draw.Button": "Pesca",
+  "Stay.Button": "Stai"
 }

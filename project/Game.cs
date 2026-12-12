@@ -64,6 +64,7 @@
                 _menuView,
                 this,
                 _stateManager,
+                _language,
                 toUiPosition: position => Vector2.Transform(
                     position, Matrix.Invert(_scaleMatrix))));
         }

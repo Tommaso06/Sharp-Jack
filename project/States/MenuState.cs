@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Input;
 using project.Entities;
 using project.Utilities;
 using project.View;
+using project.Localization;
 
 public class MenuState : IGameState
 {
@@ -14,6 +15,7 @@ public class MenuState : IGameState
     private readonly Game _game;
     private readonly StateManager _stateManager;
     private readonly Func<Vector2, Vector2> _toUiPosition;
+    private LoadLanguage _language;
 
     private MouseState _previousMouse;
 
@@ -21,11 +23,13 @@ public class MenuState : IGameState
         MenuView menuView,
         Game game,
         StateManager stateManager,
+        LoadLanguage language,
         Func<Vector2, Vector2> toUiPosition)
     {
         _menuView = menuView;
         _game = game;
         _stateManager = stateManager;
+        _language = language;
         _toUiPosition = toUiPosition;
     }
 
@@ -74,10 +78,17 @@ public class MenuState : IGameState
     {
         var deckView = new DeckView(
             AssetsManager.Instance.GetAsset(AssetsManager.CardBackID));
-        var tableView = new TableView(deckView, _game.Window);
+
+        var tableView = new TableView(
+        deckView,
+        _game.Window,
+        _game.GraphicsDevice,
+        _language,
+        _game.Content);
+
         var run = new Run(new Player());
 
-        _stateManager.ChangeState(new RoundState(run, tableView));
+        _stateManager.ChangeState(new RoundState(run, tableView, _toUiPosition));
     }
 
     private void OpenSettings()
