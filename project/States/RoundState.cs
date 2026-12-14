@@ -67,13 +67,16 @@ public class RoundState : IGameState
 
         if (DrawClicked)
         {
-            
+            _table.Player.DrawCard(_table.Deck);
         }
         else if (StayClicked)
         {
+          // start the dealer pick
           
         }
-    }
+
+        UpdateView(gameTime);
+    }   
     
 
     /// <summary>
@@ -98,15 +101,22 @@ public class RoundState : IGameState
     private void StartNextRound()
     {
         _table.StartNextRound();
-        UpdateView();
+        ShowNextRound();
     }
 
     /// <summary>
     /// Refreshes the cards and status displayed by the table view.
     /// </summary>
-    private void UpdateView()
+    private void ShowNextRound()
     {
         _tableView.ShowRound(CurrentRound);
+    }
+     /// <summary>
+    /// Refreshes the cards and status displayed by the table view.
+    /// </summary>
+    private void UpdateView(GameTime gameTime)
+    {
+        _tableView.Update(gameTime, CurrentRound);
     }
 
 }

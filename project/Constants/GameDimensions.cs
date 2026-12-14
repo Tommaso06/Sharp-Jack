@@ -13,7 +13,7 @@ public static class GameDimensions
     public const int Height = 140;
     public const int HandCardSpacing = 110;
 
-    public static readonly Vector2 DeckDefaultPosition = new Vector2(100f, 800f);
+    public static readonly Vector2 DeckDefaultPosition = new Vector2(1600f, 600f);
     public static readonly Vector2 DealerHandPosition = new Vector2(300f, 220f);
     public static readonly Vector2 PlayerHandPosition = new Vector2(300f, 640f);
 }

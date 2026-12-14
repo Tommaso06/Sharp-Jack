@@ -23,6 +23,9 @@ public class TableView : IViewComponent
     private readonly List<CardView> _cards = new();
     public Button DrawButton { get; }
     public Button StayButton { get; }
+    private float _nextDealDelay = 0f;
+    private int _displayedDealerCards;
+    private int _displayedPlayerCards;
 
 
     /// <summary>
@@ -70,15 +73,22 @@ public class TableView : IViewComponent
         ArgumentNullException.ThrowIfNull(round);
 
         _cards.Clear();
+        _displayedDealerCards = 0;
+        _displayedPlayerCards = 0;
+        _nextDealDelay = 0f;
 
         AddHand(
             round.Dealer.Hand,
+            ref _displayedDealerCards,
             GameDimensions.DealerHandPosition,
-            !round.IsFinished);
+            !round.IsFinished,
+            staggerCards: true);
 
         AddHand(
             round.Player.Hand,
-            GameDimensions.PlayerHandPosition);
+            ref _displayedPlayerCards,
+            GameDimensions.PlayerHandPosition,
+            staggerCards:true);
 
     }
 
@@ -103,18 +113,56 @@ public class TableView : IViewComponent
         StayButton.Text = _texts.Get("Stay.settings");
     }
 
+
+    public void Update(GameTime gameTime, Round round)
+    {
+        AddHand(
+            round.Dealer.Hand,
+            ref _displayedDealerCards,
+            GameDimensions.DealerHandPosition,
+            !round.IsFinished);
+
+        AddHand(
+            round.Player.Hand,
+            ref _displayedPlayerCards,
+            GameDimensions.PlayerHandPosition);
+
+        foreach (CardView card in _cards)
+        {
+            card.Update(gameTime);
+        }
+    }
+
     /// <summary>
     /// Creates and positions the card views for a hand.
     /// </summary>
     private void AddHand(
         IReadOnlyList<Card> hand,
+        ref int displayedCount,
         Vector2 position,
-        bool hideHoleCard = false)
+        bool hideHoleCard = false,
+        bool staggerCards = false)
     {
-        for (int i = 0; i < hand.Count; i++)
+        while (displayedCount < hand.Count)
         {
-            _cards.Add(new CardView(hand[i], position, hideHoleCard && i == 1));
-            position.X += GameDimensions.HandCardSpacing;
+            int index = displayedCount;
+
+            Vector2 targetPosition = position;
+            targetPosition.X += index * GameDimensions.HandCardSpacing;
+
+            _cards.Add(new CardView(
+            hand[index],
+            GameDimensions.DeckDefaultPosition,
+            targetPosition,
+            hideHoleCard && index == 1,
+            staggerCards ? _nextDealDelay : 0f));
+
+             displayedCount++;
+
+           if (staggerCards)
+            {
+                _nextDealDelay += 0.15f;
+            }
         }
     }
 }
